@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032553-2B85-ElevenLeafBalancedDoubleStarRamseyEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "078da00e901bef56d572679d9a56229cfeb8f561d3dbc8d04b35aa769b623309",
+      "source": {
+        "revision": "8ef71b1ce20a34d43bdacabb8da42ae5f93cb91c",
+        "path": "README.md",
+        "sha256": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, second sentence of Problem Nine dot One, the case of eleven leaves at each centre",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh asked for an equality decision that includes eleven leaves per centre. Trureturing's strict spanning excess theorem later supplies a counterexample at that leaf count.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出逐项判定等号的问题，其中包括每个中心各有十一片叶子的情形。Trureturing 的生成阶严格下界定理随后给出了这个叶数上的反例染色。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R^3_2(D(11,11))=24$. Equivalently, does every three-colouring of the edges of $K_{24}$ contain a copy of $D(11,11)$ whose edges omit a common colour?",
+          "title": "The spanning Ramsey equality for the balanced double star with eleven leaves per centre",
+          "value": "This fixes one of the leaf counts listed by the authors and asks whether the order of the tree suffices to force a colour-avoiding copy."
+        },
+        "zh": {
+          "statement": "判断 $R^3_2(D(11,11))=24$ 是否成立。等价地，完全图 $K_{24}$ 的每一种三边染色是否都含有一个 $D(11,11)$ 副本，且副本的所有边共同避开同一种颜色？",
+          "title": "每侧十一叶的平衡双星在树阶上的避色拉姆齐等式",
+          "value": "这道题判定原作者列出的一个具体叶数，确定完全图在树阶时是否已足以保证存在避色副本。"
+        }
+      }
+    }
+  }
 }
