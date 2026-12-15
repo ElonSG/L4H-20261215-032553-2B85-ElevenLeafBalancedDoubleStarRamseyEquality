@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Decide whether $R^3_2(D(11,11))=24$.",
+      "id": "fixed-equality",
+      "lean_fragment": "∀ color : SimpleGraph.TopEdgeLabeling (Fin 24) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : vertices ≃ Fin 24),\n      doubleStar.map copy.toEmbedding ≤ (color.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with eleven distinct pendant vertices attached to each centre, for a total of twenty-four vertices",
+      "id": "vertex-domain",
+      "lean_fragment": "let vertices := Bool ⊕ (Fin 11 ⊕ Fin 11)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree $D(11,11)$ consists of two adjacent centres with eleven distinct pendant vertices attached to each centre",
+      "id": "tree-adjacency",
+      "lean_fragment": "Adj := fun u v =>\n        match u, v with\n        | .inl b, .inl d => b ≠ d\n        | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n        | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n        | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every three-colouring of the edges of $K_{24}$",
+      "id": "all-colourings",
+      "lean_fragment": "∀ color : SimpleGraph.TopEdgeLabeling (Fin 24) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose edges omit a common colour",
+      "id": "common-omission",
+      "lean_fragment": "∃ (omitted : Fin 3) (copy : vertices ≃ Fin 24),\n      doubleStar.map copy.toEmbedding ≤ (color.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contain a copy of $D(11,11)$",
+      "id": "spanning-at-order",
+      "lean_fragment": "copy : vertices ≃ Fin 24",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is an ordinary subgraph and may be non-induced.",
+      "id": "ordinary-copy",
+      "lean_fragment": "doubleStar.map copy.toEmbedding ≤ (color.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ef71b1ce20a34d43bdacabb8da42ae5f93cb91c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the equality test through its forcing property at order twenty-four. At that order an ordinary copy spans the host, so its vertex map is a bijection. The cited counterexample proves that the Ramsey number is at least twenty-five.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question in the second sentence of Problem 9.1 in their December 2026 preprint. The pinned Trureturing result supplies a counterexample at this leaf count.",
+      "motivation": "For a balanced double star with eleven leaves at each centre, the first host large enough to hold the tree has twenty-four vertices. The authors ask whether that order already forces a copy whose tree edges omit a colour in every three-colouring.",
+      "statement": "Decide whether $R^3_2(D(11,11))=24$. Equivalently, does every three-colouring of the edges of $K_{24}$ contain a copy of $D(11,11)$ whose edges omit a common colour?",
+      "title": "The spanning Ramsey equality for the balanced double star with eleven leaves per centre"
+    },
+    "zh": {
+      "contribution": "冻结命题把等号化为二十四点上的全称强制性质。在这个阶数上，普通副本占满宿主，顶点映射因而为双射。所引反例给出拉姆齐数至少为二十五。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 在二〇二六年十二月预印本的 Problem 9.1 第二句提出这一项。固定版本的 Trureturing 定理给出该叶数的反例。",
+      "motivation": "每侧十一叶的平衡双星至少需要二十四个宿主顶点。原作者询问完全图在这个最小阶数时，是否每种三边染色都已有一个全部树边共同避开某色的副本。",
+      "statement": "判断 $R^3_2(D(11,11))=24$ 是否成立。等价地，完全图 $K_{24}$ 的每一种三边染色是否都含有一个 $D(11,11)$ 副本，且副本的所有边共同避开同一种颜色？",
+      "title": "每侧十一叶的平衡双星在树阶上的避色拉姆齐等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032553-2B85-ElevenLeafBalancedDoubleStarRamseyEquality",
+  "review_scope": {
+    "boundary_cases": "任何 n≤23 时宿主容不下二十四个互异的树顶点。n=24 时单射自动满射。宿主若使用少于三种颜色，任一未用颜色都可共同避开。Problem 9.1 第二句的后段从 11 开始，到 27 为止，排除 15。",
+    "correspondence": {
+      "conclusion": "每种 K₂₄ 三边染色都含有一个 D(11,11) 副本，其全部树边共同避开某个颜色。由树阶下界，这一全称命题等价于 R³₂(D(11,11))=24。",
+      "correspondence": "README 第 5 行陈述等号与强制性质，第 9 行标明原题，第 13 行定义对象并给出树阶下界。Target 第 4–16 行定义双星，第 17–19 行在每个边标号下取一个被避开的颜色及一个保树边的顶点双射。管理登记的中文题面也保存相同的等号、宿主、树和共同避色量词。",
+      "definitions": "D(11,11) 由一条中心边和每端各十一条悬挂边组成。三染色把有限完全图的每条无向边映到三元素色集，允许颜色未使用。避色副本由单射给出，且有一个颜色在全部树边的像上缺席。R³₂(G) 是每种三染色都含有此类 G 副本的最小完全图阶数。",
+      "hypotheses": "叶数固定为每侧十一。宿主为二十四点完全简单图。染色任意，副本为普通子图，允许非诱导。原文的 t=3 与允许缺色均保留。",
+      "reviewer": "site-review-o34Htq7UTW50zTjQY27yYoy6qRvrzvibs2OD_9ElWsI",
+      "scope": "范围为第二句中的 a=11 这一项。Problem 9.1 第一句询问最小严格超额叶数，第二句对列出的各个叶数分别询问等号。第 8 页 Problem 9.2 讨论极限、线性超额及其他参数。原文定理 1.3 的下界覆盖 a∈{10,15} 或 a≥28。https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，On (t−1)-chromatic Ramsey number of double stars，arXiv:2612.18292v1，2026 年 12 月 11 日，DOI 10.48550/arXiv.2612.18292。印刷页码及 PDF 页码均为 7，第 9 节 Problem 9.1 第二句为“Decide whether $R^3_2(D(a,a)) = 2a + 2$ in the remaining balanced cases $2\\le a\\le 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 本题取该句明确列出的 a=11。https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem1"
+    },
+    "dependencies": "目标只导入 Mathlib，使用 Bool、Sum、Fin、SimpleGraph、TopEdgeLabeling、Equiv、map、labelGraph、简单图补图及子图序。等号解释还用到原文定义 1.1、树阶下界与有限 Ramsey 上界。固定 Trureturing 源码提供此全称命题的反例。",
+    "domains": "a=11，t=3，宿主顶点 Fin 24，色集 Fin 3。树顶点为 Bool ⊕ (Fin 11 ⊕ Fin 11)，其三个互斥部分依次容纳两个中心和两组叶子。纸面颜色为 1、2、3，Lean 色值 0、1、2 经 c↦c+1 对应。",
+    "nonvacuity": "二十四点完全图有 276 条边，恒定边标号合法，色集及顶点双射的取值域均非空。恒定标号时任取异于其常色的另一个颜色，任何顶点双射均给出所需副本。固定上游的另一个合法标号则对所有候选颜色和双射都失败。",
+    "preparer": "site-publication-8ef71b1ce20a34d43bdacabb8da42ae5f93cb91c",
+    "reviewer": "site-review-o34Htq7UTW50zTjQY27yYoy6qRvrzvibs2OD_9ElWsI",
+    "source_sha256": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f",
+    "target_digest": "078da00e901bef56d572679d9a56229cfeb8f561d3dbc8d04b35aa769b623309"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, second sentence of Problem Nine dot One, the case of eleven leaves at each centre",
+    "path": "README.md",
+    "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh asked for an equality decision that includes eleven leaves per centre. Trureturing's strict spanning excess theorem later supplies a counterexample at that leaf count.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出逐项判定等号的问题，其中包括每个中心各有十一片叶子的情形。Trureturing 的生成阶严格下界定理随后给出了这个叶数上的反例染色。",
+    "revision": "8ef71b1ce20a34d43bdacabb8da42ae5f93cb91c",
+    "sha256": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f"
+  },
+  "source_digest": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f",
+  "sources": {
+    "README.md": {
+      "sha256": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let vertices := Bool ⊕ (Fin 11 ⊕ Fin 11)\n  let doubleStar : SimpleGraph vertices :=\n    { Adj := fun u v =>\n        match u, v with\n        | .inl b, .inl d => b ≠ d\n        | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n        | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n        | .inr _, .inr _ => False\n      symm := ⟨by\n        intro u v\n        rcases u with (u | (u | u)) <;> rcases v with (v | (v | v))\n        all_goals first | exact Ne.symm | exact id⟩\n      loopless := ⟨by rintro (b | (i | i)) <;> simp⟩ }\n  ∀ color : SimpleGraph.TopEdgeLabeling (Fin 24) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : vertices ≃ Fin 24),\n      doubleStar.map copy.toEmbedding ≤ (color.labelGraph omitted)ᶜ\n",
+    "state": "preparing",
+    "target_digest": "078da00e901bef56d572679d9a56229cfeb8f561d3dbc8d04b35aa769b623309"
+  },
+  "target_id": "proposition"
+}
