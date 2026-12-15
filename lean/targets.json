@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "078da00e901bef56d572679d9a56229cfeb8f561d3dbc8d04b35aa769b623309",
-      "source": {
-        "revision": "8ef71b1ce20a34d43bdacabb8da42ae5f93cb91c",
-        "path": "README.md",
-        "sha256": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, second sentence of Problem Nine dot One, the case of eleven leaves at each centre",
-        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh asked for an equality decision that includes eleven leaves per centre. Trureturing's strict spanning excess theorem later supplies a counterexample at that leaf count.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出逐项判定等号的问题，其中包括每个中心各有十一片叶子的情形。Trureturing 的生成阶严格下界定理随后给出了这个叶数上的反例染色。"
-      },
       "reading": {
         "en": {
           "statement": "Decide whether $R^3_2(D(11,11))=24$. Equivalently, does every three-colouring of the edges of $K_{24}$ contain a copy of $D(11,11)$ whose edges omit a common colour?",
@@ -36,7 +23,44 @@
           "title": "每侧十一叶的平衡双星在树阶上的避色拉姆齐等式",
           "value": "这道题判定原作者列出的一个具体叶数，确定完全图在树阶时是否已足以保证存在避色副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "任何 n≤23 时宿主容不下二十四个互异的树顶点。n=24 时单射自动满射。宿主若使用少于三种颜色，任一未用颜色都可共同避开。Problem 9.1 第二句的后段从 11 开始，到 27 为止，排除 15。",
+        "correspondence": {
+          "conclusion": "每种 K₂₄ 三边染色都含有一个 D(11,11) 副本，其全部树边共同避开某个颜色。由树阶下界，这一全称命题等价于 R³₂(D(11,11))=24。",
+          "correspondence": "README 第 5 行陈述等号与强制性质，第 9 行标明原题，第 13 行定义对象并给出树阶下界。Target 第 4–16 行定义双星，第 17–19 行在每个边标号下取一个被避开的颜色及一个保树边的顶点双射。管理登记的中文题面也保存相同的等号、宿主、树和共同避色量词。",
+          "definitions": "D(11,11) 由一条中心边和每端各十一条悬挂边组成。三染色把有限完全图的每条无向边映到三元素色集，允许颜色未使用。避色副本由单射给出，且有一个颜色在全部树边的像上缺席。R³₂(G) 是每种三染色都含有此类 G 副本的最小完全图阶数。",
+          "hypotheses": "叶数固定为每侧十一。宿主为二十四点完全简单图。染色任意，副本为普通子图，允许非诱导。原文的 t=3 与允许缺色均保留。",
+          "reviewer": "site-review-o34Htq7UTW50zTjQY27yYoy6qRvrzvibs2OD_9ElWsI",
+          "scope": "范围为第二句中的 a=11 这一项。Problem 9.1 第一句询问最小严格超额叶数，第二句对列出的各个叶数分别询问等号。第 8 页 Problem 9.2 讨论极限、线性超额及其他参数。原文定理 1.3 的下界覆盖 a∈{10,15} 或 a≥28。https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，On (t−1)-chromatic Ramsey number of double stars，arXiv:2612.18292v1，2026 年 12 月 11 日，DOI 10.48550/arXiv.2612.18292。印刷页码及 PDF 页码均为 7，第 9 节 Problem 9.1 第二句为“Decide whether $R^3_2(D(a,a)) = 2a + 2$ in the remaining balanced cases $2\\le a\\le 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 本题取该句明确列出的 a=11。https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem1"
+        },
+        "dependencies": "目标只导入 Mathlib，使用 Bool、Sum、Fin、SimpleGraph、TopEdgeLabeling、Equiv、map、labelGraph、简单图补图及子图序。等号解释还用到原文定义 1.1、树阶下界与有限 Ramsey 上界。固定 Trureturing 源码提供此全称命题的反例。",
+        "domains": "a=11，t=3，宿主顶点 Fin 24，色集 Fin 3。树顶点为 Bool ⊕ (Fin 11 ⊕ Fin 11)，其三个互斥部分依次容纳两个中心和两组叶子。纸面颜色为 1、2、3，Lean 色值 0、1、2 经 c↦c+1 对应。",
+        "evidence": {
+          "audit_sha256": "7ba17e326c853a6bfc2518733af7cf60976fac9e6161e1baca3e4670fe503cff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6dfa1a1e11b1991e9ecdcc51cefb96882994f3a878a01af13f797dd1c259c43"
+        },
+        "nonvacuity": "二十四点完全图有 276 条边，恒定边标号合法，色集及顶点双射的取值域均非空。恒定标号时任取异于其常色的另一个颜色，任何顶点双射均给出所需副本。固定上游的另一个合法标号则对所有候选颜色和双射都失败。",
+        "preparer": "site-publication-8ef71b1ce20a34d43bdacabb8da42ae5f93cb91c",
+        "reviewer": "site-review-o34Htq7UTW50zTjQY27yYoy6qRvrzvibs2OD_9ElWsI",
+        "source_sha256": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f",
+        "target_digest": "078da00e901bef56d572679d9a56229cfeb8f561d3dbc8d04b35aa769b623309"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, second sentence of Problem Nine dot One, the case of eleven leaves at each centre",
+        "path": "README.md",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh asked for an equality decision that includes eleven leaves per centre. Trureturing's strict spanning excess theorem later supplies a counterexample at that leaf count.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出逐项判定等号的问题，其中包括每个中心各有十一片叶子的情形。Trureturing 的生成阶严格下界定理随后给出了这个叶数上的反例染色。",
+        "revision": "8ef71b1ce20a34d43bdacabb8da42ae5f93cb91c",
+        "sha256": "e18cda1122a4103ef97e845fd358e73f45d28a2bc66cc5a8351dda93efad2a4f"
+      },
+      "state": "ready",
+      "target_digest": "078da00e901bef56d572679d9a56229cfeb8f561d3dbc8d04b35aa769b623309"
     }
   }
 }
